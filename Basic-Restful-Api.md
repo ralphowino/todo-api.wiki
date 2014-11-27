@@ -25,8 +25,11 @@ Schema::create('todos', function(Blueprint $table)
 });
 ```
 
-Save and exit the file. 
+Save and exit the file. In terminal, run the migrate command
 
+```
+php artisan migrate
+```
 **Note:** This tutorial assumes you know the basics of laravel and therefore shall not focus on explaining the basics.
 
 
