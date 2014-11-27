@@ -79,9 +79,11 @@ return Todo::findOrFail($id);
 - Update the update method to update the todo item provided
 ```php
 $todo = Todo::findOrFail($id);
-$todo->update(Input::only('title','notes','completed_at'));
+$todo->update(array_filter(Input::only('title','notes','completed_at')));
 return $todo;
 ```
+*Note* Array filter cleans up the array removing null and false values. Use it only when you have no value that can be set to false.
+
 Update the destroy method to delete the given todo item
 ```php
 Todo::destroy($id);
@@ -135,7 +137,7 @@ public function show($id)
 public function update($id)
 {
 	$todo = Todo::findOrFail($id);
-	$todo->update(Input::only('title','notes','completed_at'));
+	$todo->update(array_filter(Input::only('title','notes','completed_at')));
 	return $todo;
 }
 
