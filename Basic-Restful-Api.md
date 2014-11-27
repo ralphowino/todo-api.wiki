@@ -82,7 +82,7 @@ $todo = Todo::findOrFail($id);
 $todo->update(array_filter(Input::only('title','notes','completed_at')));
 return $todo;
 ```
-*Note* Array filter cleans up the array removing null and false values. Use it only when you have no value that can be set to false.
+_**Note** Array filter cleans up the array removing null and false values. Use it only when you have no value that can be set to false._
 
 Update the destroy method to delete the given todo item
 ```php
